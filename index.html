@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos de la Minería de Datos — Infografía</title>
+<style>
+  :root{
+    --ink:#12303a; --ink2:#3d5861; --paper:#f5f0e6; --card:#fffdf8;
+    --ore:#8a8f93; --teal:#1f7a7a; --gold:#d98e1f; --coral:#c2553c; --line:#d9d0bf;
+  }
+  *{box-sizing:border-box}
+  html{background:#e9e2d3}
+  body{margin:0;color:var(--ink);font-family:"Avenir Next","Segoe UI",Helvetica,Arial,sans-serif;line-height:1.45}
+  h1,h2,h3,.num,.tag{font-family:"Avenir Next Condensed","Arial Narrow","Avenir Next",Helvetica,sans-serif}
+  .sheet{width:900px;max-width:100%;margin:0 auto;background:var(--paper)}
+
+  /* Portada (solo en el PDF) */
+  .cover{display:none}
+
+  /* Encabezado */
+  header.hero{background:var(--ink);color:#fff;padding:54px 56px 46px;position:relative;overflow:hidden}
+  header.hero .kicker{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#f0c57c;font-weight:600}
+  header.hero h1{font-size:64px;line-height:.98;margin:14px 0 16px;font-weight:700;letter-spacing:-.01em;max-width:11ch}
+  header.hero h1 em{font-style:normal;color:var(--gold)}
+  header.hero p{max-width:46ch;margin:0;font-size:17px;color:#d6e2e4}
+  header.hero svg{position:absolute;right:38px;top:44px;width:270px;height:auto}
+  .path{display:flex;gap:8px;margin-top:30px;flex-wrap:wrap}
+  .path a{color:#fff;text-decoration:none;font-size:13px;border:1px solid #4f6c75;border-radius:999px;padding:6px 13px}
+  .path a:hover,.path a:focus-visible{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+
+  section{padding:44px 56px;border-bottom:1px solid var(--line);position:relative}
+  .head{display:flex;align-items:flex-start;gap:18px;margin-bottom:22px}
+  .num{font-size:60px;line-height:.8;font-weight:700;color:var(--gold);min-width:52px}
+  .head h2{font-size:31px;line-height:1.08;margin:0 0 6px;font-weight:700}
+  .head p{margin:0;color:var(--ink2);font-size:15.5px;max-width:60ch}
+  .tag{display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+  .eg{font-size:13.5px;color:var(--ink2);border-left:3px solid var(--line);padding:2px 0 2px 10px;margin-top:10px}
+  .eg b{color:var(--ink)}
+
+  /* 1. Jerarquía */
+  .stairs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:end}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;position:relative}
+  .step h3{margin:6px 0 6px;font-size:25px}
+  .step p{margin:0;font-size:14.5px}
+  .step.s1{border-top:8px solid var(--ore)}
+  .step.s2{border-top:8px solid var(--teal);padding-bottom:40px}
+  .step.s3{border-top:8px solid var(--gold);padding-bottom:64px}
+  .step .tag{color:var(--ink2)}
+  .arrowrow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px;font-size:13px;color:var(--ink2);text-align:center}
+  .arrowrow span b{color:var(--ink)}
+
+  /* 2. Infoxicación */
+  .infox{background:#fbeee9}
+  .infox .num{color:var(--coral)}
+  .two{display:grid;grid-template-columns:1fr 72px 1fr;gap:10px;align-items:center}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .box h3{margin:0 0 8px;font-size:21px}
+  .box p{margin:0;font-size:14.5px}
+  .noise{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+  .noise i{font-style:normal;font-size:11px;background:#ead3cb;color:#7a3a2a;border-radius:3px;padding:2px 6px}
+  .noise i:nth-child(3n){transform:rotate(-4deg)} .noise i:nth-child(4n){transform:rotate(3deg);background:#dcc0b6}
+  .clean{display:flex;gap:6px;margin-bottom:12px}
+  .clean i{font-style:normal;font-size:12px;background:#dcefe9;color:#14524f;border-radius:3px;padding:4px 9px;font-weight:600}
+  .mid{text-align:center;font-family:"Avenir Next Condensed",sans-serif;font-weight:700;color:var(--coral);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  .mid svg{display:block;margin:0 auto 4px;width:54px}
+
+  /* 3. Disciplinas */
+  .venn{display:grid;grid-template-columns:330px 1fr;gap:26px;align-items:center}
+  .venn ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .venn li{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:8px;padding:11px 14px;font-size:14.5px}
+  .venn li b{display:block;font-family:"Avenir Next Condensed",sans-serif;font-size:18px}
+
+  /* 4. Tareas */
+  .tasks{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .task{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .task .top{padding:16px 18px;color:#fff}
+  .task.p .top{background:var(--teal)} .task.d .top{background:#8a5a12}
+  .task .top h3{margin:2px 0 4px;font-size:26px}
+  .task .top p{margin:0;font-size:14px;opacity:.95}
+  .task .body{padding:14px 18px 16px;font-size:14.5px}
+  .task .q{font-weight:600;margin:0 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+  .chips span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff}
+  .chips span.main{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
+  .mini{width:100%;height:92px;display:block;margin-top:8px}
+
+  /* 5. KDD */
+  .kdd{background:var(--ink);color:#fff;border-bottom:0}
+  .kdd .head p{color:#c9d8db}
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:6px}
+  .ph{background:#1d4450;border:1px solid #36606b;border-radius:10px;padding:14px 10px 12px;color:#fff;text-align:left;font:inherit;cursor:pointer;position:relative;min-height:168px}
+  .ph:hover,.ph:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+  .ph .n{font-family:"Avenir Next Condensed",sans-serif;font-size:13px;letter-spacing:.14em;color:#f0c57c}
+  .ph h3{margin:4px 0 6px;font-size:16.5px;line-height:1.08;letter-spacing:-.01em}
+  .ph p{margin:0;font-size:12.8px;color:#d6e2e4}
+  .ph.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+  .ph.gold .n,.ph.gold p{color:var(--ink)}
+  .ph[aria-pressed="true"]{outline:3px solid #fff;outline-offset:1px}
+  .ph:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;border:6px solid transparent;border-left-color:#f0c57c;transform:translateY(-50%);z-index:2}
+  .detail{margin-top:14px;background:#0d252d;border:1px solid #36606b;border-radius:10px;padding:14px 18px;font-size:14.5px;color:#e6eef0;min-height:66px}
+  .detail b{color:#f0c57c}
+  .bar{margin-top:22px}
+  .bar .lbl{display:flex;font-size:12.5px;color:#c9d8db;margin-bottom:6px}
+  .bar .lbl span:nth-child(1){flex:3.4} .bar .lbl span:nth-child(2){flex:1} .bar .lbl span:nth-child(3){flex:1.1}
+  .bar .track{display:flex;height:16px;border-radius:999px;overflow:hidden}
+  .bar .prep{flex:3.4;background:#4f8f98} .bar .alg{flex:1;background:var(--gold)} .bar .ev{flex:1.1;background:#7fb3a6}
+  .takeaway{font-weight:600;margin-top:20px;font-family:"Avenir Next Condensed",sans-serif;font-size:25px;line-height:1.15;max-width:34ch}
+  .takeaway em{font-style:normal;color:var(--gold)}
+  .hint{font-size:12.5px;color:#9fb6bb;margin-top:8px}
+
+  footer{padding:24px 56px 34px;font-size:12px;color:var(--ink2);background:var(--paper)}
+  footer b{color:var(--ink)}
+  footer p{margin:0 0 6px}
+
+  @media screen and (max-width:760px){
+    header.hero{padding:36px 24px} header.hero h1{font-size:44px} header.hero svg{display:none}
+    section{padding:32px 24px} .stairs,.arrowrow,.tasks,.venn,.two{grid-template-columns:1fr}
+    .step.s2,.step.s3{padding-bottom:16px} .arrowrow{display:none} .mid{padding:6px 0}
+    .flow{grid-template-columns:1fr} .ph{min-height:0} .ph::after{display:none}
+    footer{padding:22px 24px}
+  }
+
+  @page cover{size:210mm 297mm;margin:0}
+  @page poster{size:238mm 900mm;margin:0}
+  @media print{
+    html{background:#fff}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .cover{display:flex;page:cover;width:210mm;height:296mm;flex-direction:column;justify-content:space-between;padding:26mm 24mm;background:#fff;color:#111;font-family:"Times New Roman",Times,serif}
+    .cover h1{font-family:inherit;font-size:22pt;text-align:center;margin:0 0 4mm;letter-spacing:.02em}
+    .cover h2{font-family:inherit;font-size:15pt;text-align:center;margin:0;font-weight:normal;letter-spacing:.04em}
+    .cover table{border-collapse:collapse;font-size:12.5pt;margin:0 auto}
+    .cover td{padding:2.2mm 4mm;vertical-align:top}
+    .cover td:first-child{font-weight:bold;white-space:nowrap}
+    .cover .link{font-size:11.5pt;text-align:center;border:1px solid #999;padding:5mm;word-break:break-all}
+    .cover .foot{text-align:center;font-size:12pt}
+    .sheet{page:poster;width:238mm;margin:0}
+    .path,.hint{display:none}
+
+  }
+</style>
+</head>
+<body>
+
+<!-- PORTADA: solo se imprime en el PDF -->
+<div class="cover">
+  <div>
+    <h1>UNIVERSIDAD ESTATAL AMAZÓNICA</h1>
+    <h2>TECNOLOGÍAS DE LA INFORMACIÓN</h2>
+  </div>
+  <table>
+    <tr><td>Código:</td><td>UEA-L-UFPTI-009</td></tr>
+    <tr><td>Asignatura:</td><td>MINERÍA DE DATOS</td></tr>
+    <tr><td>Semana:</td><td>PRIMERA</td></tr>
+    <tr><td>Unidad:</td><td>Fundamentos y conceptos básicos de la Minería de Datos</td></tr>
+    <tr><td>Tema:</td><td>Fundamentos de la Minería de Datos</td></tr>
+    <tr><td>Tarea:</td><td>Evaluación semana 1 — Infografía conceptual</td></tr>
+    <tr><td>&nbsp;</td><td></td></tr>
+    <tr><td>Integrante:</td><td>Miraba Nieves John Jayro (trabajo individual)</td></tr>
+    <tr><td>Docente:</td><td>Delfín Bernabé Ortega Tenezaca</td></tr>
+    <tr><td>Paralelo:</td><td>A</td></tr>
+  </table>
+  <div class="link"><b>Enlace web de la infografía interactiva:</b><br><span id="enlace">https://eljohn72.github.io/infografia-mineria-datos-s1/</span></div>
+  <div class="foot">Período académico 2026 – 2027<br>Diciembre de 2026</div>
+</div>
+
+<div class="sheet">
+
+<header class="hero">
+  <div class="kicker">Minería de Datos · Unidad 1 · Semana 1</div>
+  <h1>Del dato en bruto al <em>conocimiento</em></h1>
+  <p>Cinco ideas para entender qué es la minería de datos, por qué existe y por qué el algoritmo es solo una parte del camino.</p>
+  <nav class="path" aria-label="Secciones">
+    <a href="#s1">1 · Jerarquía</a><a href="#s2">2 · Infoxicación</a><a href="#s3">3 · Disciplinas</a><a href="#s4">4 · Tareas</a><a href="#s5">5 · Proceso KDD</a>
+  </nav>
+  <svg viewBox="0 0 270 210" aria-hidden="true">
+    <g fill="#5d7880">
+      <rect x="8" y="150" width="16" height="16" rx="2"/><rect x="30" y="168" width="14" height="14" rx="2"/><rect x="50" y="146" width="18" height="18" rx="2"/>
+      <rect x="20" y="124" width="13" height="13" rx="2"/><rect x="72" y="170" width="15" height="15" rx="2"/><rect x="44" y="188" width="12" height="12" rx="2"/>
+      <rect x="4" y="186" width="13" height="13" rx="2"/><rect x="78" y="138" width="12" height="12" rx="2"/>
+    </g>
+    <path d="M96 160 C130 160 124 104 158 104" fill="none" stroke="#f0c57c" stroke-width="2.5" stroke-dasharray="5 6"/>
+    <g fill="#2f8f8f"><rect x="150" y="84" width="20" height="40" rx="3"/><rect x="176" y="96" width="20" height="28" rx="3"/><rect x="124" y="106" width="20" height="18" rx="3"/></g>
+    <path d="M202 96 C222 84 220 58 236 44" fill="none" stroke="#f0c57c" stroke-width="2.5" stroke-dasharray="5 6"/>
+    <path d="M240 8 l12 22 -12 22 -12 -22z" fill="#d98e1f"/><path d="M240 8 l12 22 -12 6z" fill="#f0c57c"/>
+  </svg>
+</header>
+
+<section id="s1">
+  <div class="head"><div class="num">1</div><div>
+    <h2>Jerarquía cognitiva: dato, información, conocimiento</h2>
+    <p>Acumular registros no es saber. Cada escalón exige más procesamiento y, a cambio, sirve más para decidir.</p>
+  </div></div>
+  <div class="stairs">
+    <div class="step s1"><span class="tag">Procesamiento nulo · pasivo</span><h3>Dato</h3>
+      <p>Hecho suelto, crudo y sin contexto. Por sí solo no dice nada.</p>
+      <div class="eg"><b>Ejemplo:</b> «35,00» en la columna de cobros de una clínica.</div></div>
+    <div class="step s2"><span class="tag">Procesamiento medio · interpretativo</span><h3>Información</h3>
+      <p>Datos ordenados, filtrados y puestos en contexto. Ya responde «¿qué pasó?».</p>
+      <div class="eg"><b>Ejemplo:</b> «Esta semana se cobraron 42 atenciones; 9 quedaron con saldo pendiente».</div></div>
+    <div class="step s3"><span class="tag">Procesamiento alto · accionable</span><h3>Conocimiento</h3>
+      <p>Información más experiencia y reglas descubiertas. Permite anticipar y actuar.</p>
+      <div class="eg"><b>Ejemplo:</b> «Si el paciente no abona en la primera cita, es mucho más probable que deje saldo: pedir abono inicial».</div></div>
+  </div>
+  <div class="arrowrow"><span></span><span>dato + <b>contexto y estructura</b> →</span><span>información + <b>modelo y experiencia</b> →</span></div>
+</section>
+
+<section id="s2" class="infox">
+  <div class="head"><div class="num">2</div><div>
+    <h2>Infoxicación: muchos datos, pocas respuestas</h2>
+    <p>Las bases de datos crecen más rápido que nuestra capacidad de depurarlas e interpretarlas. El exceso de datos sin procesar satura a quien decide en lugar de ayudarlo.</p>
+  </div></div>
+  <div class="two">
+    <div class="box">
+      <div class="noise"><i>fact_0931.xml</i><i>35,00</i><i>audio.ogg</i><i>NULL</i><i>cita 14:30</i><i>hoja2!B7</i><i>foto_rx.jpg</i><i>dup</i><i>"pendiente"</i><i>2019?</i><i>chat</i><i>log.txt</i><i>12,5</i><i>sin fecha</i></div>
+      <h3>El problema</h3>
+      <p>Datos dispersos, repetidos y sin estructura. Una consulta tradicional solo devuelve lo que ya sabías pedir; no descubre relaciones ocultas.</p>
+    </div>
+    <div class="mid"><svg viewBox="0 0 54 40"><path d="M2 4h50L33 22v14l-12-6v-8z" fill="#c2553c"/></svg>la minería filtra</div>
+    <div class="box">
+      <div class="clean"><i>patrón</i><i>regla</i><i>segmento</i></div>
+      <h3>La intervención</h3>
+      <p>La minería de datos selecciona, limpia y analiza ese volumen para extraer patrones <b>válidos, novedosos, útiles y comprensibles</b> (Fayyad). Convierte el exceso en conocimiento accionable.</p>
+    </div>
+  </div>
+</section>
+
+<section id="s3">
+  <div class="head"><div class="num">3</div><div>
+    <h2>Una disciplina hecha de tres</h2>
+    <p>La minería de datos no es una técnica aislada: nace donde se encuentran tres campos, y necesita a los tres a la vez.</p>
+  </div></div>
+  <div class="venn">
+    <svg viewBox="0 0 330 300" role="img" aria-label="Tres círculos que se cruzan: estadística, aprendizaje automático y bases de datos; en el centro, minería de datos">
+      <circle cx="120" cy="112" r="92" fill="#1f7a7a" fill-opacity=".30" stroke="#1f7a7a" stroke-width="2"/>
+      <circle cx="210" cy="112" r="92" fill="#d98e1f" fill-opacity=".30" stroke="#d98e1f" stroke-width="2"/>
+      <circle cx="165" cy="190" r="92" fill="#12303a" fill-opacity=".22" stroke="#12303a" stroke-width="2"/>
+      <g font-family="Avenir Next Condensed, Arial Narrow, sans-serif" font-weight="700" fill="#12303a" text-anchor="middle">
+        <text x="82" y="82" font-size="17">Estadística</text>
+        <text x="244" y="76" font-size="17">Aprendizaje</text><text x="244" y="95" font-size="17">automático</text>
+        <text x="165" y="252" font-size="17">Bases de datos</text>
+        <text x="165" y="136" font-size="15">MINERÍA</text><text x="165" y="153" font-size="15">DE DATOS</text>
+      </g>
+    </svg>
+    <ul>
+      <li style="--c:#1f7a7a"><b>Estadística</b>Aporta la inferencia y la validación: comprobar que un patrón es significativo y no fruto del azar.</li>
+      <li style="--c:#d98e1f"><b>Aprendizaje automático (Machine Learning)</b>Aporta los algoritmos que aprenden de los ejemplos y generalizan a casos nuevos.</li>
+      <li style="--c:#12303a"><b>Tecnologías de bases de datos</b>Aportan el almacenamiento, la consulta y la escala para trabajar con grandes volúmenes.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="s4">
+  <div class="head"><div class="num">4</div><div>
+    <h2>Dos tipos de tarea: predecir o describir</h2>
+    <p>La diferencia está en si existe una respuesta conocida de la cual aprender. Eso decide el algoritmo, los datos de entrada y la forma de evaluar.</p>
+  </div></div>
+  <div class="tasks">
+    <div class="task p">
+      <div class="top"><span class="tag">Aprendizaje supervisado</span><h3>Predictivas</h3><p>Hay una etiqueta conocida. El modelo aprende de casos resueltos para acertar en los nuevos.</p></div>
+      <div class="body">
+        <p class="q">Pregunta: «¿a qué clase pertenece este caso?»</p>
+        <div class="chips"><span class="main">Clasificación</span><span>Regresión</span></div>
+        <svg class="mini" viewBox="0 0 300 92" aria-hidden="true">
+          <line x1="20" y1="84" x2="280" y2="10" stroke="#12303a" stroke-width="2" stroke-dasharray="6 5"/>
+          <g fill="#1f7a7a"><circle cx="52" cy="26" r="6"/><circle cx="88" cy="18" r="6"/><circle cx="110" cy="38" r="6"/><circle cx="72" cy="46" r="6"/><circle cx="146" cy="20" r="6"/></g>
+          <g fill="#d98e1f"><rect x="170" y="56" width="11" height="11"/><rect x="206" y="70" width="11" height="11"/><rect x="232" y="48" width="11" height="11"/><rect x="190" y="76" width="11" height="11"/><rect x="258" y="66" width="11" height="11"/></g>
+        </svg>
+        <div class="eg"><b>Ejemplo:</b> con pacientes ya etiquetados como «pagó» o «dejó saldo», clasificar a un paciente nuevo.</div>
+      </div>
+    </div>
+    <div class="task d">
+      <div class="top"><span class="tag">Aprendizaje no supervisado</span><h3>Descriptivas</h3><p>No hay etiqueta. El modelo busca por sí solo la estructura que esconden los datos.</p></div>
+      <div class="body">
+        <p class="q">Pregunta: «¿qué grupos o relaciones existen aquí?»</p>
+        <div class="chips"><span class="main">Agrupamiento (Clustering)</span><span>Reglas de asociación</span><span>Anomalías</span></div>
+        <svg class="mini" viewBox="0 0 300 92" aria-hidden="true">
+          <g fill="none" stroke="#8a5a12" stroke-width="1.6" stroke-dasharray="4 4"><ellipse cx="62" cy="46" rx="44" ry="32"/><ellipse cx="156" cy="42" rx="38" ry="30"/><ellipse cx="246" cy="50" rx="40" ry="30"/></g>
+          <g fill="#3d5861"><circle cx="44" cy="40" r="5"/><circle cx="62" cy="56" r="5"/><circle cx="78" cy="36" r="5"/><circle cx="56" cy="30" r="5"/>
+          <circle cx="146" cy="34" r="5"/><circle cx="166" cy="48" r="5"/><circle cx="152" cy="56" r="5"/>
+          <circle cx="232" cy="44" r="5"/><circle cx="252" cy="60" r="5"/><circle cx="262" cy="40" r="5"/><circle cx="242" cy="62" r="5"/></g>
+        </svg>
+        <div class="eg"><b>Ejemplo:</b> agrupar a los pacientes por su forma de pago, sin decirle al modelo qué grupos esperar.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s5" class="kdd">
+  <div class="head"><div class="num">5</div><div>
+    <h2>Proceso KDD: el camino completo</h2>
+    <p><b>Knowledge Discovery in Databases</b> (descubrimiento de conocimiento en bases de datos, formalizado en 1989). Cinco fases en secuencia; cada una se valida antes de pasar a la siguiente.</p>
+  </div></div>
+  <div class="flow" id="flow">
+    <button class="ph" aria-pressed="false" data-d="<b>Selección.</b> Se decide qué fuentes y qué variables responden a la pregunta. En la clínica: cobros, citas y planes de tratamiento de los últimos dos años."><span class="n">FASE 1</span><h3>Selección</h3><p>Elegir las fuentes y los datos relevantes para el objetivo.</p></button>
+    <button class="ph" aria-pressed="false" data-d="<b>Preprocesamiento.</b> Se quitan duplicados, se corrigen errores y se tratan los valores vacíos. Un modelo entrenado con datos sucios aprende el ruido."><span class="n">FASE 2</span><h3>Preprocesamiento</h3><p>Limpiar: duplicados, errores y valores faltantes.</p></button>
+    <button class="ph" aria-pressed="false" data-d="<b>Transformación.</b> Se dan a los datos la forma que el algoritmo necesita: normalizar escalas, codificar categorías, crear variables nuevas (por ejemplo, «días de atraso»)."><span class="n">FASE 3</span><h3>Transformación</h3><p>Dar a las variables el formato que el algoritmo necesita.</p></button>
+    <button class="ph gold" aria-pressed="false" data-d="<b>Minería de datos.</b> Recién aquí corre el algoritmo (árbol de decisión, K-Means, Apriori…). Es la fase más visible, pero depende por completo de las tres anteriores."><span class="n">FASE 4</span><h3>Minería de datos</h3><p>Aplicar el algoritmo que busca los patrones.</p></button>
+    <button class="ph" aria-pressed="false" data-d="<b>Evaluación e interpretación.</b> Se comprueba que el patrón sea válido con datos nuevos y se traduce a una decisión. Si no convence, se vuelve a una fase anterior."><span class="n">FASE 5</span><h3>Evaluación e interpretación</h3><p>Validar el patrón y convertirlo en conocimiento útil.</p></button>
+  </div>
+  <div class="detail" id="detail" aria-live="polite"><b>Minería de datos.</b> Recién aquí corre el algoritmo (árbol de decisión, K-Means, Apriori…). Es la fase más visible, pero depende por completo de las tres anteriores.</div>
+  <div class="hint">Pulsa cada fase para ver su detalle.</div>
+  <div class="bar" aria-hidden="true">
+    <div class="lbl"><span>Preparar los datos (fases 1 a 3): la mayor parte del esfuerzo</span><span>Algoritmo</span><span>Evaluar</span></div>
+    <div class="track"><div class="prep"></div><div class="alg"></div><div class="ev"></div></div>
+  </div>
+  <p class="takeaway">La etapa algorítmica es <em>una de cinco</em>. Sin selección, limpieza y transformación, no hay patrón confiable; sin evaluación, no hay conocimiento.</p>
+</section>
+
+<footer>
+  <p><b>Fuentes.</b> Universidad Estatal Amazónica. (2026). <i>Guía de estudio, semana 1: Fundamentos de la minería de datos</i> [material de la asignatura Minería de Datos]. · Marcano Aular, Y. J., y Talavera Pereira, R. (2007). Minería de datos como soporte a la toma de decisiones empresariales. <i>Opción, 23</i>(52), 104-118. · Gironés Roig, J., et al. (2017). <i>Minería de datos. Modelos y algoritmos</i>. Editorial UOC.</p>
+  <p>La barra de esfuerzo de la sección 5 es ilustrativa, no una medición. Los ejemplos de la clínica son propios y también ilustrativos.</p>
+  <p><b>Elaborado por:</b> John Jayro Miraba Nieves · Minería de Datos, paralelo A · UEA, diciembre de 2026. <b>Uso de IA:</b> Claude (Anthropic) para la maquetación y la revisión de redacción; el contenido se basa en la guía de estudio de la semana 1.</p>
+</footer>
+
+</div>
+
+<script>
+  const flow=document.getElementById('flow'), detail=document.getElementById('detail');
+  flow.addEventListener('click',e=>{
+    const b=e.target.closest('.ph'); if(!b) return;
+    flow.querySelectorAll('.ph').forEach(x=>x.setAttribute('aria-pressed', x===b));
+    detail.innerHTML=b.dataset.d;
+  });
+</script>
+</body>
+</html>
